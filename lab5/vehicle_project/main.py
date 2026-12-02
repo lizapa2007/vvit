@@ -1,29 +1,54 @@
 from garage import Garage
+from models.vehicle import Vehicle
 from models.car import Car
 from models.truck import Truck
 from models.motorcycle import Motorcycle
 
-garage = Garage()
-car = Car("Toyota", "Camry", 2024, 4)
-garage.add_vehicle(car)
-garage.add_vehicle(Truck("КАМАЗ", "54901", 2023, 20))
-garage.add_vehicle(Motorcycle("Урал", "Турист", 2022, True))
-garage.add_vehicle(Car("Toyota", "RAV4", 2022, 5))
 
-car.accelerate(40)
+def main():
+    print("1. Абстрактный класс")
+    try:
+        Vehicle("Lada", "Vesta", 2023)
+    except TypeError as error:
+        print("Ошибка:", error)
 
-print("Все транспортные средства:")
-garage.show_all()
+    print()
+    print("2. Скорость и инкапсуляция")
+    car = Car("Toyota", "Camry", 2024, 4)
+    car.accelerate(60)
+    car.brake(20)
+    print(car)
+    try:
+        car.speed = -10
+    except ValueError as error:
+        print("Ошибка:", error)
 
-print()
-found = garage.find_by_brand("Toyota")
-print("Найдено Toyota:", len(found))
-for vehicle in found:
-    print(vehicle)
+    print()
+    print("3. Полиморфизм")
+    vehicles = [
+        car,
+        Truck("КАМАЗ", "54901", 2023, 20),
+        Motorcycle("Урал", "Турист", 2022, True),
+    ]
+    for vehicle in vehicles:
+        print(vehicle.move())
+        print("   ", vehicle.get_info())
 
-print("Найдено BMW:", garage.find_by_brand("BMW"))
-print()
-garage.remove_vehicle(car)
-garage.remove_vehicle(car)
-print("После удаления Camry:")
-garage.show_all()
+    print()
+    print("4. Гараж")
+    garage = Garage()
+    for vehicle in vehicles:
+        garage.add_vehicle(vehicle)
+    garage.add_vehicle(Car("Toyota", "RAV4", 2022, 5))
+    garage.show_all()
+
+    found = garage.find_by_brand("Toyota")
+    print("Найдено Toyota:", len(found))
+
+    garage.remove_vehicle(car)
+    print("После удаления Camry:")
+    garage.show_all()
+
+
+if __name__ == "__main__":
+    main()
