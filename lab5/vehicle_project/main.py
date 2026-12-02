@@ -1,22 +1,24 @@
 from models.vehicle import Vehicle
 
-car1 = Vehicle("Toyota", "Camry", 2024)
-car2 = Vehicle("Lada", "Vesta", 2023)
+car = Vehicle("Toyota", "Camry", 2024)
 
-print(car1.get_info())
-print(car2.get_info())
+car.accelerate(60)
+print("После accelerate(60):", car.speed)
 
-car1.accelerate(60)
-print("car1 после accelerate(60):", car1._speed)
+car.brake(20)
+print("После brake(20):", car.speed)
 
-car1.brake(20)
-print("car1 после brake(20):", car1._speed)
+car.speed = 30
+print("После car.speed = 30:", car.speed)
 
-car1.brake(100)
-print("car1 после brake(100):", car1._speed)
+try:
+    car.speed = -20
+except ValueError as error:
+    print("Ошибка:", error)
 
-car2.accelerate(40)
-print("car2 после accelerate(40):", car2._speed)
+try:
+    car.accelerate(-50)
+except ValueError as error:
+    print("Ошибка:", error)
 
-car2.stop()
-print("car2 после stop():", car2._speed)
+print("Итоговая скорость:", car.speed)
