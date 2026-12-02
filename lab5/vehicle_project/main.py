@@ -3,6 +3,7 @@ from models.vehicle import Vehicle
 from models.car import Car
 from models.truck import Truck
 from models.motorcycle import Motorcycle
+from models.bus import Bus
 
 
 def main():
@@ -29,6 +30,7 @@ def main():
         car,
         Truck("КАМАЗ", "54901", 2023, 20),
         Motorcycle("Урал", "Турист", 2022, True),
+        Bus("ЛиАЗ", "5292", 2021, 110, 15),
     ]
     for vehicle in vehicles:
         print(vehicle.move())
