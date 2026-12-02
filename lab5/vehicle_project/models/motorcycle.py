@@ -13,3 +13,6 @@ class Motorcycle(Vehicle):
         else:
             sidecar = "без коляски"
         return f"{base}, {sidecar}"
+    
+    def move(self):
+        return "Мотоцикл едет по дороге"
