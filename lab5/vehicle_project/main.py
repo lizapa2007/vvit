@@ -1,12 +1,12 @@
-from models.vehicle import Vehicle
+from models.car import Car
 
-car1 = Vehicle("Toyota", "Camry", 2024)
-car2 = Vehicle("Lada", "Vesta", 2023)
+car = Car("Toyota", "Camry", 2024, 4)
 
-car1.accelerate(60)
-car1.brake(20)
-car2.accelerate(30)
+print("Дверей:", car.doors)
+print(car.get_info())
 
-print(car1)
-print(car2)
-print(f"В гараже: {car1}")
+car.accelerate(40)
+car.brake(10)
+print("Скорость:", car.speed)
+
+print(car)
