@@ -45,6 +45,7 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(central_widget)
         
         self.add_button.clicked.connect(self.add_task)
+        self.task_input.returnPressed.connect(self.add_task)
         
     def add_task(self):
         text = self.task_input.text().strip()
