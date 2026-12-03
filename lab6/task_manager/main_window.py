@@ -1,8 +1,10 @@
+from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QListWidget,
+    QListWidgetItem,
     QMainWindow,
     QMessageBox,
     QPushButton,
@@ -26,6 +28,7 @@ class MainWindow(QMainWindow):
         self.add_button = QPushButton("Добавить")
         self.task_list = QListWidget()
         self.delete_button = QPushButton("Удалить")
+        self.delete_done_button = QPushButton("Удалить выполненные")
         self.clear_button = QPushButton("Очистить всё")
         self.counter_label = QLabel("Количество задач: 0")
 
@@ -35,6 +38,7 @@ class MainWindow(QMainWindow):
 
         buttons_layout = QHBoxLayout()
         buttons_layout.addWidget(self.delete_button)
+        buttons_layout.addWidget(self.delete_done_button)
         buttons_layout.addWidget(self.clear_button)
 
         main_layout = QVBoxLayout()
@@ -52,14 +56,19 @@ class MainWindow(QMainWindow):
         self.add_button.clicked.connect(self.add_task)
         self.task_input.returnPressed.connect(self.add_task)
         self.delete_button.clicked.connect(self.delete_task)
+        self.delete_done_button.clicked.connect(self.delete_done_tasks)
         self.clear_button.clicked.connect(self.clear_tasks)
+        self.task_list.itemChanged.connect(self.update_counter)
 
     def add_task(self):
         text = self.task_input.text().strip()
         if not text:
             QMessageBox.warning(self, "Ошибка", "Введите название задачи")
             return
-        self.task_list.addItem(text)
+        item = QListWidgetItem(text)
+        item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+        item.setCheckState(Qt.CheckState.Unchecked)
+        self.task_list.addItem(item)
         self.task_input.clear()
         self.update_counter()
 
@@ -78,6 +87,21 @@ class MainWindow(QMainWindow):
             self.task_list.takeItem(row)
             self.update_counter()
 
+    def delete_done_tasks(self):
+        if self.count_done() == 0:
+            QMessageBox.information(self, "Информация", "Нет выполненных задач")
+            return
+        answer = QMessageBox.question(
+            self,
+            "Подтверждение",
+            "Удалить все выполненные задачи?",
+        )
+        if answer == QMessageBox.StandardButton.Yes:
+            for row in range(self.task_list.count() - 1, -1, -1):
+                if self.task_list.item(row).checkState() == Qt.CheckState.Checked:
+                    self.task_list.takeItem(row)
+            self.update_counter()
+
     def clear_tasks(self):
         if self.task_list.count() == 0:
             QMessageBox.information(self, "Информация", "Список задач уже пуст")
@@ -91,6 +115,14 @@ class MainWindow(QMainWindow):
             self.task_list.clear()
             self.update_counter()
 
+    def count_done(self):
+        done = 0
+        for row in range(self.task_list.count()):
+            if self.task_list.item(row).checkState() == Qt.CheckState.Checked:
+                done += 1
+        return done
+
     def update_counter(self):
         count = self.task_list.count()
-        self.counter_label.setText(f"Количество задач: {count}")
+        done = self.count_done()
+        self.counter_label.setText(f"Количество задач: {count}, выполнено: {done}")
