@@ -56,7 +56,8 @@ class MainWindow(QMainWindow):
             return
         self.task_list.addItem(text)
         self.task_input.clear()
-        
+        self.update_counter()
+
     def delete_task(self):
         row = self.task_list.currentRow()
         if row == -1:
@@ -70,7 +71,8 @@ class MainWindow(QMainWindow):
         )
         if answer == QMessageBox.StandardButton.Yes:
             self.task_list.takeItem(row)
-            
+            self.update_counter()
+
     def clear_tasks(self):
         if self.task_list.count() == 0:
             QMessageBox.information(self, "Информация", "Список задач уже пуст")
@@ -82,3 +84,8 @@ class MainWindow(QMainWindow):
         )
         if answer == QMessageBox.StandardButton.Yes:
             self.task_list.clear()
+            self.update_counter()
+
+    def update_counter(self):
+        count = self.task_list.count()
+        self.counter_label.setText(f"Количество задач: {count}")
