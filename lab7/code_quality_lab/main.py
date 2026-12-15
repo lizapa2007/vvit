@@ -1,10 +1,10 @@
-from calculations import calc, countpos, mx
+from calculations import calculate_average, count_positive, find_max
 
-result = calc([10, 20, 30])
-print("Среднее значение:", result)
+average = calculate_average([10, 20, 30])
+print("Среднее значение:", average)
 
-maximum = mx([-10, -5, -20])
+maximum = find_max([-10, -5, -20])
 print("Максимальное значение:", maximum)
 
-positive = countpos([-1, 0, 1])
+positive = count_positive([-1, 0, 1])
 print("Количество положительных:", positive)
