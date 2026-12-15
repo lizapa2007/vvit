@@ -24,14 +24,13 @@ def count_positive(numbers):
     return count
 
 
-def analize(a):
-    if len(a) == 0:
-        return None
-    s = 0
-    mx = 0
-    mn = 0
-    for x in a:
-        s += x
-        mx = max(mx, x)
-        mn = min(mn, x)
-    return mn, mx, s / len(a)
+def find_min(numbers):
+    check_not_empty(numbers)
+    min_value = numbers[0]
+    for number in numbers[1:]:
+        min_value = min(min_value, number)
+    return min_value
+
+
+def analyze_numbers(numbers):
+    return find_min(numbers), find_max(numbers), calculate_average(numbers)
