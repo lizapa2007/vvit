@@ -1,6 +1,12 @@
 import pytest
 
-from calculations import calculate_average, count_positive, find_max
+from calculations import (
+    analyze_numbers,
+    calculate_average,
+    count_positive,
+    find_max,
+    find_min,
+)
 
 
 def test_average_positive():
@@ -51,3 +57,36 @@ def test_find_max_empty_list():
 
 def test_count_positive_empty_list():
     assert count_positive([]) == 0
+
+
+def test_find_min_positive():
+    assert find_min([3, 7, 5]) == 3
+
+
+def test_find_min_negative():
+    assert find_min([-4, -2, -9]) == -9
+
+
+def test_analyze_positive():
+    assert analyze_numbers([3, 7, 5]) == (3, 7, 5)
+
+
+def test_analyze_negative():
+    assert analyze_numbers([-4, -2, -9]) == (-9, -2, -5)
+
+
+def test_analyze_mixed():
+    assert analyze_numbers([-10, 0, 10]) == (-10, 10, 0)
+
+
+def test_analyze_single_value():
+    assert analyze_numbers([4]) == (4, 4, 4)
+
+
+def test_analyze_same_values():
+    assert analyze_numbers([2, 2, 2]) == (2, 2, 2)
+
+
+def test_analyze_empty_list():
+    with pytest.raises(ValueError):
+        analyze_numbers([])
