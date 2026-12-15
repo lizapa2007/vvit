@@ -22,3 +22,16 @@ def count_positive(numbers):
         if number > 0:
             count += 1
     return count
+
+
+def analize(a):
+    if len(a) == 0:
+        return None
+    s = 0
+    mx = 0
+    mn = 0
+    for x in a:
+        s += x
+        mx = max(mx, x)
+        mn = min(mn, x)
+    return mn, mx, s / len(a)
