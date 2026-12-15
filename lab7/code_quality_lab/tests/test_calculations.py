@@ -42,3 +42,12 @@ def test_count_positive_no_positive():
 def test_average_empty_list():
     with pytest.raises(ValueError):
         calculate_average([])
+
+
+def test_find_max_empty_list():
+    with pytest.raises(ValueError):
+        find_max([])
+
+
+def test_count_positive_empty_list():
+    assert count_positive([]) == 0
